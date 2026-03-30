@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECCP The Can Report — March 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Bitter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #1b1d21;
+    --grey: #939598;
+    --yellow: #f2ca34;
+    --yellow-75: #f5d56e;
+    --yellow-50: #f7e19c;
+    --yellow-25: #faeecb;
+    --grey-75: #acaeb0;
+    --grey-50: #c6c8ca;
+    --grey-25: #e1e2e3;
+    --black-75: #5a6166;
+    --white: #ffffff;
+    --red-light: #ffe0e0;
+    --red: #c0392b;
+    --green-light: #e0f5e8;
+    --green: #1e7a3a;
+    --blue-light: #deeaff;
+    --blue: #1a4fa0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Bitter', Georgia, serif; background: #f0f0ed; color: var(--black); line-height: 1.7; }
+
+  .header { background: var(--black); position: relative; overflow: hidden; }
+  .header-inner { max-width: 900px; margin: 0 auto; padding: 52px 40px 44px; position: relative; z-index: 2; }
+  .header-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .header-pill { background: var(--yellow); color: var(--black); font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 3px; }
+  .header-date { font-family: 'Open Sans', sans-serif; font-size: 12px; color: var(--grey-75); letter-spacing: 1px; }
+  .header h1 { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 42px; text-transform: uppercase; color: var(--white); letter-spacing: -1px; line-height: 1.05; margin-bottom: 10px; }
+  .header h1 em { color: var(--yellow); font-style: normal; }
+  .header-sub { font-family: 'Bitter', serif; font-size: 16px; color: var(--grey-75); max-width: 560px; line-height: 1.6; margin-top: 14px; }
+  .header-orb { position: absolute; right: -80px; top: -80px; width: 380px; height: 380px; background: var(--yellow); opacity: 0.035; border-radius: 50%; z-index: 1; }
+  .header-orb2 { position: absolute; right: 120px; bottom: -100px; width: 220px; height: 220px; background: var(--yellow); opacity: 0.025; border-radius: 50%; z-index: 1; }
+
+  .strip { background: var(--yellow); }
+  .strip-inner { max-width: 900px; margin: 0 auto; padding: 11px 40px; display: flex; gap: 0; flex-wrap: wrap; }
+  .strip-item { font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--black); padding: 0 18px 0 0; opacity: 0.7; }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 52px 40px 72px; }
+
+  .exec { background: var(--white); border-left: 5px solid var(--yellow); padding: 28px 32px; margin-bottom: 52px; border-radius: 0 6px 6px 0; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  .exec-label { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow-75); margin-bottom: 10px; display: block; }
+  .exec p { font-size: 15.5px; color: var(--black-75); line-height: 1.78; }
+  .exec p strong { color: var(--black); }
+
+  .section { margin-bottom: 52px; }
+  .section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 2px solid var(--grey-25); }
+  .s-icon { width: 38px; height: 38px; background: var(--yellow); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .section-head h2 { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--black); }
+  .section-head .s-sub { font-family: 'Open Sans', sans-serif; font-size: 12px; color: var(--grey); margin-top: 2px; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .stat-card { background: var(--white); border-radius: 6px; padding: 20px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 3px solid var(--grey-25); }
+  .stat-card.y { border-top-color: var(--yellow); }
+  .stat-card.r { border-top-color: var(--red); }
+  .stat-label { font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); margin-bottom: 7px; }
+  .stat-num { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 24px; color: var(--black); line-height: 1.1; margin-bottom: 5px; }
+  .stat-num.down { color: var(--red); }
+  .stat-body { font-size: 12px; color: var(--black-75); line-height: 1.55; }
+
+  .intel { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+  .intel li { background: var(--white); padding: 17px 20px 17px 50px; border-radius: 6px; font-size: 14px; line-height: 1.65; color: var(--black-75); box-shadow: 0 2px 8px rgba(0,0,0,0.04); position: relative; }
+  .intel li::before { content: attr(data-icon); position: absolute; left: 16px; top: 17px; font-size: 15px; }
+  .intel li strong { color: var(--black); font-weight: 700; font-family: 'Open Sans', sans-serif; }
+  .tag { display: inline-block; font-family: 'Open Sans', sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+  .tag.g { background: var(--green-light); color: var(--green); }
+  .tag.r { background: var(--red-light); color: var(--red); }
+  .tag.y { background: var(--yellow-25); color: #7a6200; }
+  .tag.b { background: var(--blue-light); color: var(--blue); }
+
+  .trend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 22px; }
+  .tpill { background: var(--white); border-radius: 6px; padding: 18px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); text-align: center; }
+  .tpill.hl { background: var(--yellow); }
+  .tpill .ti { font-size: 22px; margin-bottom: 8px; display: block; }
+  .tpill .tt { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 11px; color: var(--black); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .tpill .tb { font-size: 12px; color: var(--black-75); line-height: 1.5; }
+
+  .comp { background: var(--white); border-radius: 6px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  .comp-head { background: var(--black); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .comp-name { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 13px; color: var(--white); letter-spacing: 1px; text-transform: uppercase; }
+  .comp-badge { font-family: 'Open Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; white-space: nowrap; }
+  .comp-badge.watch { background: var(--red-light); color: var(--red); }
+  .comp-badge.monitor { background: var(--yellow-25); color: #7a6200; }
+  .comp-badge.note { background: var(--grey-25); color: var(--black-75); }
+  .comp-body { padding: 20px 22px; }
+  .comp-body > ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .comp-body > ul li { font-size: 13.5px; color: var(--black-75); padding-left: 18px; position: relative; line-height: 1.6; }
+  .comp-body > ul li::before { content: '—'; position: absolute; left: 0; color: var(--yellow); font-weight: 700; }
+  .comp-body > ul li strong { color: var(--black); font-weight: 700; font-family: 'Open Sans', sans-serif; }
+
+  .ctable { width: 100%; border-collapse: collapse; margin-top: 16px; margin-bottom: 8px; }
+  .ctable th { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); text-align: left; padding: 9px 12px; border-bottom: 2px solid var(--grey-25); background: #f8f8f6; }
+  .ctable td { font-size: 13px; color: var(--black-75); padding: 11px 12px; border-bottom: 1px solid var(--grey-25); line-height: 1.5; vertical-align: top; }
+  .ctable td strong { color: var(--black); font-family: 'Open Sans', sans-serif; font-weight: 700; }
+  .ctable tr:last-child td { border-bottom: none; }
+  .ctable .eccp-row td { background: #fffce8; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .dot.c { background: var(--green); }
+  .dot.o { background: var(--blue); }
+  .dot.u { background: var(--grey-50); }
+  .ckey { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+  .ckey-item { font-family: 'Open Sans', sans-serif; font-size: 11px; color: var(--grey); display: flex; align-items: center; gap: 5px; }
+
+  .mtable { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .mtable th { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); text-align: left; padding: 10px 14px; border-bottom: 2px solid var(--grey-25); background: #f8f8f6; }
+  .mtable th.us { background: var(--yellow-25); color: #7a6200; }
+  .mtable td { font-size: 13px; color: var(--black-75); padding: 12px 14px; border-bottom: 1px solid var(--grey-25); line-height: 1.55; vertical-align: top; }
+  .mtable td strong { color: var(--black); font-family: 'Open Sans', sans-serif; font-weight: 700; }
+  .mtable .us { background: #fffce8; }
+  .mtable .us strong { color: #7a6200; }
+  .mtable tr:last-child td { border-bottom: none; }
+
+  .fbox { background: var(--white); border-radius: 6px; padding: 22px 26px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid var(--yellow); }
+  .fbox h4 { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--black); margin-bottom: 10px; }
+  .fbox p { font-size: 13.5px; color: var(--black-75); line-height: 1.65; margin-bottom: 8px; }
+  .fbox p:last-child { margin-bottom: 0; }
+  .fbox p strong { color: var(--black); font-family: 'Open Sans', sans-serif; }
+
+  .divider { height: 1px; background: var(--grey-25); margin: 22px 0; }
+
+  .sowhat { background: var(--black); border-radius: 8px; padding: 36px 40px; margin-top: 52px; position: relative; overflow: hidden; }
+  .sowhat::before { content: ''; position: absolute; right: -50px; top: -50px; width: 250px; height: 250px; background: var(--yellow); opacity: 0.05; border-radius: 50%; }
+  .sowhat-label { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow); margin-bottom: 6px; display: block; }
+  .sowhat h3 { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 22px; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 28px; }
+  .sw-items { display: flex; flex-direction: column; gap: 18px; }
+  .sw { display: flex; gap: 16px; align-items: flex-start; }
+  .sw-n { width: 30px; height: 30px; background: var(--yellow); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 13px; color: var(--black); flex-shrink: 0; margin-top: 2px; }
+  .sw-t { font-size: 14px; color: var(--grey-50); line-height: 1.7; }
+  .sw-t strong { color: var(--white); font-family: 'Open Sans', sans-serif; font-weight: 700; }
+
+  .footer { background: var(--black); border-top: 3px solid var(--yellow); padding: 22px 40px; }
+  .footer-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .footer-brand { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey-75); }
+  .footer-brand span { color: var(--yellow); }
+  .footer-note { font-family: 'Open Sans', sans-serif; font-size: 11px; color: var(--black-75); }
+
+  @media (max-width: 700px) {
+    .header-inner, .page, .footer { padding-left: 20px; padding-right: 20px; }
+    .strip-inner { padding: 10px 20px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+    .trend-grid { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 28px; }
+    .sowhat { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-orb"></div><div class="header-orb2"></div>
+  <div class="header-inner">
+    <div class="header-eyebrow">
+      <span class="header-pill">Internal Brief</span>
+      <span class="header-date">March 2026 — Monthly Edition</span>
+    </div>
+    <h1>The Can Report<br><em>Industry Intel</em></h1>
+    <p class="header-sub">Everything the ECCP team needs to know about the Australian beverage and packaging landscape — market moves, competitors, marketing intelligence, and what it all means for us.</p>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">Market</span>
+    <span class="strip-item">Consumer Trends</span>
+    <span class="strip-item">Digital Printing</span>
+    <span class="strip-item">Orora</span>
+    <span class="strip-item">Onpack + Clients</span>
+    <span class="strip-item">Visy</span>
+    <span class="strip-item">Marketing Intel</span>
+    <span class="strip-item">So What For ECCP</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="exec">
+    <span class="exec-label">Executive Summary — March 2026</span>
+    <p>Cans are winning. Commercial wine and traditional beer volume is declining while RTD, canned wine, and craft formats grow. On-pack premiumisation and short-run flexibility have become competitive necessities. Orora's Helio is now operational and commissioning fully by June — making this the critical window to deepen customer relationships. <strong>This issue also introduces a new Marketing Intelligence section: a head-to-head look at how Orora, Onpack and ECCP show up in market, and exactly where our focus should be.</strong> Also corrected this month: Yulli's Brews Ranch Water was an ECCP print + fill job — not Onpack's.</p>
+  </div>
+
+  <!-- 1. MARKET -->
+  <div class="section">
+    <div class="section-head">
+      <div class="s-icon">📊</div>
+      <div><h2>Market Overview</h2><div class="s-sub">Size, growth, and structural shifts in the Australian beverage industry</div></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card y"><div class="stat-label">Market Size 2025</div><div class="stat-num">$27.3B</div><div class="stat-body">Total Aus alcoholic bev market (AUD). Premium and RTD driving growth, not volume.</div></div>
+      <div class="stat-card y"><div class="stat-label">Projected 2035</div><div class="stat-num">$44B</div><div class="stat-body">4.9% CAGR. Craft, RTD, and premiumisation are the growth engine.</div></div>
+      <div class="stat-card r"><div class="stat-label">Wine Exports</div><div class="stat-num down">↓ 8%</div><div class="stat-body">Value fell 8%, volume 6% in 2025. Structural wine decline ongoing.</div></div>
+      <div class="stat-card y"><div class="stat-label">Global Digital Print</div><div class="stat-num">$17.5B</div><div class="stat-body">Global digital printing forecast by 2026 at 12.1% CAGR. Infrastructure catching up.</div></div>
+    </div>
+    <ul class="intel">
+      <li data-icon="🍺"><strong>Beer still dominates by volume</strong> — mid-strength now outsells full-strength for the first time. Value growth requires premium positioning, not volume pushing.</li>
+      <li data-icon="🥤"><strong>RTD is the growth engine</strong> — canned wine, cocktails, and hard seltzers have moved from trend to table stakes. Behaviour has permanently shifted toward convenience and can formats.</li>
+      <li data-icon="🌿"><strong>Health & wellness reshaping portfolios</strong> — by 2027, health-focused beverages projected at 58% of the non-alc soft drink market. Low-cal, no-sugar, and functional RTDs are a fast-growing segment inside cans.</li>
+    </ul>
+  </div>
+
+  <!-- 2. CONSUMER TRENDS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="s-icon">🍺</div>
+      <div><h2>What Drinkers Are Buying</h2><div class="s-sub">Consumer behaviour and what's winning at shelf in 2026</div></div>
+    </div>
+    <div class="trend-grid">
+      <div class="tpill hl"><span class="ti">🏆</span><div class="tt">Lager Is #1</div><div class="tb">Back to classics. Session-friendly is the 2026 mood. Less novelty, more drinkability.</div></div>
+      <div class="tpill"><span class="ti">📉</span><div class="tt">Moderation</div><div class="tb">No/low-alc is a permanent shelf category. Growing across all ages, not just Gen Z.</div></div>
+      <div class="tpill"><span class="ti">🥫</span><div class="tt">Canned Wine ↑</div><div class="tb">RTD and canned wine from niche to expected. "2026 is the year of cans" globally.</div></div>
+      <div class="tpill"><span class="ti">✨</span><div class="tt">Premiumisation</div><div class="tb">Consumers paying ~9.7% more for sustainably produced, premium-packaged products.</div></div>
+      <div class="tpill"><span class="ti">🌿</span><div class="tt">Native Ingredients</div><div class="tb">Lemon aspen, wattleseed, finger lime going mainstream — driving short-run, story-led can demand.</div></div>
+      <div class="tpill"><span class="ti">🍻</span><div class="tt">Heritage Cool</div><div class="tb">Guinness up 47% in Aus, +70% among women under 30. Flavour-dense heritage styles trending.</div></div>
+    </div>
+    <ul class="intel">
+      <li data-icon="💡"><strong>Back-to-basics means cleaner can design</strong> — approachable, confident typography and colour. Less maximalist illustration, more brand story told simply.<span class="tag g">Opportunity</span></li>
+      <li data-icon="💡"><strong>Short-run limited editions are still firing</strong> — native ingredients, seasonal collabs, events. Brands want speed without large MOQs. This is our sweet spot.<span class="tag g">Opportunity</span></li>
+      <li data-icon="💡"><strong>No/low packaging is underinvested</strong> — most brands in this space have uninspiring packaging. Premium, design-led cans could be a genuine differentiator here.<span class="tag g">Opportunity</span></li>
+      <li data-icon="⚠️"><strong>Market consolidation pressure</strong> — Coopers grew 2.4% while the broader beer market fell 0.9%. Smaller craft brands need to fight harder on packaging and brand story to hold shelf.<span class="tag y">Watch</span></li>
+    </ul>
+  </div>
+
+  <!-- 3. DIGITAL PRINTING -->
+  <div class="section">
+    <div class="section-head">
+      <div class="s-icon">🖨️</div>
+      <div><h2>Digital Printing — Australia</h2><div class="s-sub">Where the market is at and ECCP's position in it</div></div>
+    </div>
+    <ul class="intel">
+      <li data-icon="🏅"><strong>ECCP BulletProof is getting external coverage</strong> — Packaging Gateway (Oct 2025) named us alongside Orora and Onpack as one of three defining players in Australian digital can printing, calling out our pasteurisation-resistant tech and 50M+ plastic labels prevented.<span class="tag g">PR Win</span></li>
+      <li data-icon="🥫"><strong>Yulli's Brews Ranch Water — that's ours, not Onpack's.</strong> A trade article placed Yulli's in the same paragraph as Onpack and caused some confusion. To be completely clear: Yulli's Ranch Water was printed and canned by ECCP. It's our case study. Own it.<span class="tag b">ECCP Win</span></li>
+      <li data-icon="⚡"><strong>"On-demand packaging" is the dominant trade narrative</strong> — just-in-time and on-demand are the terms everyone is using. Trimatt Systems (label supplier) is pushing this at food & bev events for labels. We should be the loudest voice on this for cans.</li>
+      <li data-icon="📈"><strong>Direct-to-can is a supply chain win, not just a creative one</strong> — eliminating plates, sleeves, and labels means better cash flow, less waste, faster iteration. This commercial framing lands with operations and finance people, not just marketers.</li>
+    </ul>
+  </div>
+
+  <!-- 4. COMPETITORS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="s-icon">🔍</div>
+      <div><h2>Competitor Intelligence</h2><div class="s-sub">Orora, Onpack, Visy — what they're doing and who they're working with</div></div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <div class="comp-name">Orora — Helio Digital Print</div>
+        <div class="comp-badge watch">⚠ Watch Closely</div>
+      </div>
+      <div class="comp-body">
+        <ul>
+          <li><strong>Helio is now operational at Dandenong, VIC</strong> — officially debuted September 2025. Full customer commissioning by June 2026. Attached to their $80M multi-size can line. Backed by the Victorian Government, Minister of Industry visited the launch.</li>
+          <li><strong>Their pitch:</strong> faster turnaround, smaller minimum orders for craft beer, RTD, and soft drink customers. Ideal for promotional campaigns, new product launches, limited releases. Sound familiar? It's our pitch — with their scale behind it.</li>
+          <li><strong>Recent live activations:</strong> Pirate Life Brewing's Mosaic Discotheque (limited edition 11th birthday, disco ball motif) and Remedy Drinks x McGrath Foundation Sodaly Raspberry. Both squarely in the craft/limited-edition segment.</li>
+          <li><strong>H1 FY26 cans business strong:</strong> Australasian Cans up 5.2% to $372.8M, EBIT up 6.4%. New Revesby (NSW) canning line commissioning. Rocklea (Qld) construction commenced. Expanding capacity hard.</li>
+          <li><strong>Glass in structural decline:</strong> Closing G1 furnace at Gawler — commercial wine volumes falling. Orora is doubling down on cans. Every strategic move they're making points at our market.</li>
+          <li><strong>Our edge:</strong> Their GM Cans literally said Helio is for "promotional campaigns and limited releases" — he's validating our market while positioning it for existing Orora customers. We serve brands Orora won't prioritise. Speed, genuine short-run capability, and integrated print + fill are our differentiators.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <div class="comp-name">Onpack — Mount Waverley / Dandenong South, VIC</div>
+        <div class="comp-badge monitor">Monitor</div>
+      </div>
+      <div class="comp-body">
+        <ul>
+          <li><strong>Two Hinterkopf D240 presses now operational</strong> — first July 2023, second October 2024. MD: Michael Nankervis. Sister company to Southern Impact (established label printer). Melbourne-based with NSW sales office.</li>
+          <li><strong>Core pitch: 24–48hr turnaround</strong>, no plates, no tooling. Fully digital workflow (Hybrid Cloudflow + CERM MIS). Targeting the same craft market we're in.</li>
+          <li><strong>Critical distinction: Onpack prints only — they do not fill.</strong> A brand working with Onpack still needs a separate canning partner. We offer print AND fill. That's a genuinely significant differentiator we're not saying loudly enough.</li>
+          <li><strong>Crafty Pint editorial feature March 2025</strong> — their biggest marketing win. Strong earned media placement in the craft beer community. They are investing in building brand awareness with brewers specifically.</li>
+          <li><strong>80% of their existing label business has migrated to digital</strong> — and they're reporting net new customers coming specifically for digital can printing. The market is finding them.</li>
+        </ul>
+
+        <div class="divider"></div>
+        <strong style="font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);display:block;margin-bottom:14px;">ECCP Clients vs Known Onpack Clients</strong>
+
+        <table class="ctable">
+          <thead>
+            <tr><th>Brand</th><th>Category</th><th>Detail</th><th>Who</th></tr>
+          </thead>
+          <tbody>
+            <tr class="eccp-row">
+              <td><strong>Yulli's Brews</strong></td>
+              <td>Craft Beer / RTD</td>
+              <td>Sydney brewery. Ranch Water release in digitally printed cans. Named in Packaging Gateway (Oct 2025) as a digital can early adopter in Australia. <strong>This is an ECCP print + fill job.</strong> Not Onpack. Our win to tell.</td>
+              <td><span class="dot o"></span><strong>ECCP ✓</strong></td>
+            </tr>
+            <tr class="eccp-row">
+              <td><strong>Feral Brewing</strong></td>
+              <td>Craft Beer</td>
+              <td>WA-based brewery. Notable ECCP client, listed on our website.</td>
+              <td><span class="dot o"></span><strong>ECCP ✓</strong></td>
+            </tr>
+            <tr class="eccp-row">
+              <td><strong>One Drop Brewing</strong></td>
+              <td>Craft Beer</td>
+              <td>Sydney-based brewery. Notable ECCP client, listed on our website.</td>
+              <td><span class="dot o"></span><strong>ECCP ✓</strong></td>
+            </tr>
+            <tr class="eccp-row">
+              <td><strong>Sydney Brewery</strong></td>
+              <td>Craft Beer</td>
+              <td>Sydney-based. Notable ECCP client, listed on our website.</td>
+              <td><span class="dot o"></span><strong>ECCP ✓</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Rippl</strong></td>
+              <td>Hydration / Water</td>
+              <td>Melbourne-based custom-branded still & sparkling water cans for corporate events and retail. 300,000+ cans, 716 unique designs. Onpack's flagship publicly confirmed case study.</td>
+              <td><span class="dot c"></span>Onpack</td>
+            </tr>
+            <tr>
+              <td><strong>Multiple unnamed craft breweries</strong></td>
+              <td>Craft Beer / Various</td>
+              <td>Crafty Pint (Mar 2025) described "scores of cans for brewers across the country" at Onpack's Dandenong South facility. No names published. This is the intel gap to fill over time.</td>
+              <td><span class="dot u"></span>Onpack (unnamed)</td>
+            </tr>
+            <tr>
+              <td><strong>Coffee & low-alc wine brands</strong></td>
+              <td>RTD Coffee / Low-Alc</td>
+              <td>Packaging Gateway (Oct 2025) called out these categories as building strong interest in digital cans requiring pasteurisation capability. Our BulletProof can is specifically built for this.</td>
+              <td><span class="dot u"></span>Category Intel</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="ckey">
+          <div class="ckey-item"><span class="dot o"></span>Confirmed ECCP client</div>
+          <div class="ckey-item"><span class="dot c"></span>Confirmed Onpack client</div>
+          <div class="ckey-item"><span class="dot u"></span>Unnamed / category intel only</div>
+        </div>
+        <p style="font-size:12px;color:var(--grey);margin-top:10px;font-style:italic;">Onpack does not publicly list their brewery client roster beyond Rippl. If anyone spots an unfamiliar digitally printed can in a bottleshop, note the brand — that's competitive intel worth adding here each month.</p>
+      </div>
+    </div>
+
+    <div class="comp">
+      <div class="comp-head">
+        <div class="comp-name">Visy Industries</div>
+        <div class="comp-badge note">Context Only</div>
+      </div>
+      <div class="comp-body">
+        <ul>
+          <li><strong>Not a direct digital print competitor</strong> — glass, cardboard, and recycled materials. No moves in beverage digital printing this month.</li>
+          <li><strong>Yatala (Qld) glass facility commencing 2026</strong> — up to 1B glass bottles/year. Supplies Asahi, Lion, Bundaberg, Coca-Cola. Glass supply growing while the market moves toward cans.</li>
+          <li><strong>New Tasmanian hub opened Feb 2026</strong> — Devonport, cardboard for food & bev. National packaging supplier expansion continuing.</li>
+          <li><strong>Broader read:</strong> Visy's continued glass investment while commercial wine declines is a bet on premium spirits — a narrower but real segment. Not relevant to our market directly, but worth watching as a signal of where glass demand is heading.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. MARKETING INTELLIGENCE -->
+  <div class="section">
+    <div class="section-head">
+      <div class="s-icon">📣</div>
+      <div><h2>Marketing Intelligence</h2><div class="s-sub">How Orora, Onpack & ECCP show up in market — and where our focus should be</div></div>
+    </div>
+
+    <table class="mtable">
+      <thead>
+        <tr>
+          <th style="width:17%">Dimension</th>
+          <th style="width:27%">Orora (Helio)</th>
+          <th style="width:27%">Onpack</th>
+          <th class="us" style="width:29%">ECCP — us</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Positioning</strong></td>
+          <td>"Leading can manufacturer" — Helio is an enhancement to existing offer. Corporate, B2B enterprise language. Sustainability-forward with "Promise to the Future" branding.</td>
+          <td>Speed + craft community. "24–48hr turnaround." Melbourne-centric, genuinely embedded in craft beer culture. Friendly, direct tone.</td>
+          <td class="us"><strong>On-demand pioneer + complete solution.</strong> Australia's first mobile canning company since 2016. But we're under-communicating this. Our integrated print + fill offer is unique — and we're not saying it boldly enough.</td>
+        </tr>
+        <tr>
+          <td><strong>Primary message</strong></td>
+          <td>"Packaging plays an important part of the marketing mix, with compelling decoration influencing purchase decisions." Marketing ROI language aimed at brand managers.</td>
+          <td>"Blank can to branded product in 48 hours. No plates, no minimums." Simple, punchy, memorable. Operations and brand owner language.</td>
+          <td class="us"><strong>Print + fill in one place.</strong> Nobody else offers the complete solution. We take a brand from concept to shelf — and BulletProof means we can do it for pasteurised products too. This is a unique story we're not telling loudly enough.</td>
+        </tr>
+        <tr>
+          <td><strong>Content & social</strong></td>
+          <td>LinkedIn-heavy. Press releases for Helio activations. Orora Beverage social channels showcase client can designs (Pirate Life, Remedy). Professional but not very personable.</td>
+          <td>Crafty Pint editorial feature was their biggest win — earned media in the exact community we both target. Growing LinkedIn. Beginning to build brand presence in craft beer specifically.</td>
+          <td class="us"><strong>Opportunity to own the craft-facing voice.</strong> Our tone — genuine, playful, industry-connected — is a natural fit for the brewery community. We should be showing up in Crafty Pint, at Good Beer Week, GABS. Organic, community-led content is our lane, not corporate LinkedIn press releases.</td>
+        </tr>
+        <tr>
+          <td><strong>PR / trade media</strong></td>
+          <td>Strong B2B trade press: Drinks Trade, PKN Packaging News, AL Circle. Minister of Industry at Helio launch. High institutional credibility.</td>
+          <td>Crafty Pint, eCommerce News (Rippl case study), Packaging Gateway. Beginning to build presence. Their Rippl case study is well-executed — specific numbers, clear narrative.</td>
+          <td class="us"><strong>Packaging Gateway named us alongside Orora as a defining player in Australian digital can printing.</strong> That's gold and we're not leveraging it. More case studies with specific numbers (like Rippl's 300k cans / 716 designs) would make our wins more concrete and shareable.</td>
+        </tr>
+        <tr>
+          <td><strong>Target client profile</strong></td>
+          <td>Existing Orora customers: Lion, Asahi, Coopers, Carlton & United, Remedy, Pirate Life. Big-brand relationships. Even their "short runs" will likely have floors we don't.</td>
+          <td>Melbourne-centric craft breweries, RTD brands, corporate hydration events. Print-only customers who manage their own filling.</td>
+          <td class="us"><strong>Craft beverage brands wanting the complete solution.</strong> Breweries, distilleries, wineries doing RTDs, kombucha. Especially: brands needing both print AND fill, or those needing pasteurisation capability (coffee, low-alc wine). NSW and nationally.</td>
+        </tr>
+        <tr>
+          <td><strong>Gaps / weaknesses</strong></td>
+          <td>Corporate and impersonal. Won't be nimble for truly small craft brands. Will prioritise existing big-brand customers through Helio even if the product is positioned for "short runs."</td>
+          <td>Print only — no filling. Melbourne-centric. Relatively early in building a brand reputation beyond their existing label customer base. No pasteurisation solution.</td>
+          <td class="us"><strong>We're not shouting loudly enough.</strong> Our integrated offer, BulletProof durability story, 2016 track record, and genuine craft community cred are real differentiators that aren't fully reflected in how we market ourselves yet.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+    <strong style="font-family:'Open Sans',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);display:block;margin-bottom:16px;">What ECCP Should Be Focused On — Marketing Priorities This Quarter</strong>
+
+    <div class="fbox">
+      <h4>🎯 1. Lead with "integrated print + fill" — it's our biggest differentiator</h4>
+      <p>Neither Orora nor Onpack offers what we offer: the complete solution. Onpack prints, brands still need to find a filler. Orora's Helio only works if you're already an Orora can customer. <strong>We print AND fill, from short run to scale, including pasteurised products.</strong></p>
+      <p>This needs to be the #1 message in every proposal, on the website homepage, and across LinkedIn. "From concept to shelf" is ours to own — say it with confidence.</p>
+    </div>
+
+    <div class="fbox">
+      <h4>🍺 2. Get into craft beer media — not just packaging media</h4>
+      <p>Onpack got a Crafty Pint feature. That's our target audience reading that article. <strong>We should be pitching to Crafty Pint, Good Beer Week, GABS, BrewCon, and WABA</strong> — the publications and events our target customers actually read. Packaging trade press matters, but it's not where brewers find their suppliers.</p>
+      <p>The Yulli's Ranch Water story, BulletProof, our mobile canning origin — these are all genuinely interesting to the craft beer community. Pitch them.</p>
+    </div>
+
+    <div class="fbox">
+      <h4>📣 3. Build case studies with actual numbers</h4>
+      <p>Onpack's Rippl case study is effective because it's specific: 300,000 cans, 716 unique designs, 40–70 SKUs per cycle. That specificity makes it credible and shareable. <strong>We need the same for Yulli's, Feral, One Drop, Sydney Brewery.</strong> Real numbers, real outcomes, real quotes from the brand owner. That's what converts prospects.</p>
+    </div>
+
+    <div class="fbox">
+      <h4>🌿 4. Target RTD, canned wine, and coffee categories now</h4>
+      <p>These are the growth segments and many brands in them don't yet have established print + fill partnerships. <strong>Coffee RTD producers specifically need pasteurisation capability — that's only us in Australia at this level of proven durability.</strong> Get in front of them before Orora's Helio is fully live.</p>
+    </div>
+
+    <div class="fbox">
+      <h4>💬 5. Turn client activations into shared content</h4>
+      <p>Orora activates Pirate Life and Remedy Drinks on their social channels — the brands do the storytelling for them. We should be doing the same. <strong>Ask clients if they'll co-post when a run goes live. Behind-the-scenes content from the canning floor performs well in the craft community.</strong> User-generated content from launches, festivals, and tap room openings is free marketing that builds real credibility with the exact audience we're targeting.</p>
+    </div>
+  </div>
+
+  <!-- SO WHAT -->
+  <div class="sowhat">
+    <span class="sowhat-label">🎯 So What For ECCP</span>
+    <h3>Implications & Actions — March 2026</h3>
+    <div class="sw-items">
+      <div class="sw"><div class="sw-n">1</div><div class="sw-t"><strong>Orora Helio goes live in June — act now.</strong> Three months to lock in relationships with craft brands before Orora activates their full Helio pitch. Priority outreach to brands without a current digital print + fill partner, especially RTD and canned wine producers.</div></div>
+      <div class="sw"><div class="sw-n">2</div><div class="sw-t"><strong>Yulli's Ranch Water is our story to tell.</strong> Make sure this is in our case study library and being actively referenced in sales conversations and content. The press got it wrong. We correct it by being louder about it ourselves.</div></div>
+      <div class="sw"><div class="sw-n">3</div><div class="sw-t"><strong>Print + fill integration is our #1 differentiator — say it everywhere.</strong> Onpack prints only. Orora's Helio serves existing big customers. Nobody else offers our complete, flexible, short-run, print-and-fill solution. This belongs on the homepage, in every proposal, and as the anchor of our LinkedIn positioning.</div></div>
+      <div class="sw"><div class="sw-n">4</div><div class="sw-t"><strong>Pitch a story to the Crafty Pint this month.</strong> Onpack got a feature. The BulletProof story, our mobile canning origin as Australia's first, and our client wins are genuinely interesting to that audience. Let's get in front of the people making packaging decisions in the craft beer world.</div></div>
+      <div class="sw"><div class="sw-n">5</div><div class="sw-t"><strong>Build numbered case studies for Yulli's, Feral, One Drop, Sydney Brewery.</strong> Specific cans printed, SKUs, timelines, brand owner quotes. Match the specificity of Onpack's Rippl case study. That level of detail converts prospects.</div></div>
+      <div class="sw"><div class="sw-n">6</div><div class="sw-t"><strong>BulletProof + pasteurisation = coffee and low-alc wine categories, now.</strong> These brands are actively building interest in digital cans and they specifically need pasteurisation capability. We're the only proven solution in Australia. Go get them before June.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">East Coast Canning <span>+ Printing</span> — Innovators Since 2016</div>
+    <div class="footer-note">Internal use only · March 2026 · Next issue: April 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
